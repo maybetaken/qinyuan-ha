@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "沁园智联登录",
+        "description": "使用沁园智联 App 的手机号和密码登录（只读取设备数据）",
+        "data": {
+          "account": "手机号",
+          "password": "密码"
+        }
+      },
+      "device": {
+        "title": "选择净水机",
+        "data": {
+          "device": "设备"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "登录失败：{message}",
+      "cannot_connect": "连接失败：{message}",
+      "no_devices": "该账号下没有找到净水机",
+      "unknown": "未知错误，请查看日志"
+    },
+    "abort": {
+      "already_configured": "这台设备已经添加过了"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "raw_tds": {"name": "原水 TDS"},
+      "pure_tds": {"name": "纯水 TDS"},
+      "in_temp": {"name": "进水温度"},
+      "pure_temp": {"name": "纯水温度"},
+      "filter_1_life": {"name": "滤芯1 寿命"},
+      "filter_2_life": {"name": "滤芯2 寿命"},
+      "filter_1_work": {"name": "滤芯1 工作寿命"},
+      "filter_2_work": {"name": "滤芯2 工作寿命"},
+      "pure_water": {"name": "累计纯水量"},
+      "hot_water": {"name": "累计热水量"},
+      "preheat_temp": {"name": "预热温度"},
+      "preheat_target": {"name": "预热设定温度"},
+      "work_state": {"name": "工作状态"},
+      "firmware": {"name": "固件版本"},
+      "wifi_rssi": {"name": "WiFi 信号"},
+      "report_time": {"name": "最近上报"}
+    },
+    "binary_sensor": {
+      "online": {"name": "在线"},
+      "washing": {"name": "冲洗中"},
+      "child_lock": {"name": "童锁"},
+      "preheat": {"name": "预热中"},
+      "hot_tank": {"name": "热罐"},
+      "fault": {"name": "故障"}
+    }
+  }
+}
