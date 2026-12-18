@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 import logging
+import random
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -53,6 +55,9 @@ class QinyuanCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise UpdateFailed(f"会话被其他设备占用（{err}），已暂停轮询") from err
         except QinyuanError as err:
             raise UpdateFailed(str(err)) from err
+
+        # 下一次轮询加上随机抖动（240~360 秒），避免机械固定间隔
+        self.update_interval = timedelta(seconds=random.randint(240, 360))
 
         device = next(
             (d for d in devices if str(d.get("deviceId")) == device_id),

@@ -15,7 +15,7 @@ CONF_DEVICE_NAME = "device_name"
 CONF_PRODUCT_MODEL = "product_model"
 CONF_PRODUCT_KEY = "product_key"
 
-DEFAULT_SCAN_INTERVAL = timedelta(seconds=60)
+DEFAULT_SCAN_INTERVAL = timedelta(seconds=300)  # 5 分钟，且每次带 ±20% 随机抖动
 
 # --- 抓包（mitmproxy + 模拟器）确认的云端协议 ---------------------------------
 API_BASE = "https://iot2.qinyuan.cn"
