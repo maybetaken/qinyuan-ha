@@ -108,6 +108,10 @@ class QinyuanBinarySensor(CoordinatorEntity[QinyuanCoordinator], BinarySensorEnt
         self._attr_unique_id = f"{entry.data[const.CONF_DEVICE_ID]}_{description.key}"
 
     @property
+    def suggested_object_id(self) -> str | None:
+        return f"qinyuan_{self.entity_description.key}"
+
+    @property
     def is_on(self) -> bool | None:
         data = self.coordinator.data or {}
         if self.entity_description.from_online:

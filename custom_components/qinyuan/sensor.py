@@ -194,6 +194,10 @@ class QinyuanSensor(CoordinatorEntity[QinyuanCoordinator], SensorEntity):
         self._attr_unique_id = f"{entry.data[const.CONF_DEVICE_ID]}_{description.key}"
 
     @property
+    def suggested_object_id(self) -> str | None:
+        return f"qinyuan_{self.entity_description.key}"
+
+    @property
     def native_value(self) -> Any:
         props = (self.coordinator.data or {}).get("props") or {}
         if self.entity_description.value_fn is None:
